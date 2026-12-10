@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Multi-Site Holt-Winters &amp; Anomaly Command Center — Dr. Shemal Dave, PhD, PMP</title>
+  <meta
+    name="description"
+    content="Interactive 30-site Holt-Winters damped forecasting & conformal anomaly severity ranking engine across Ontario, Quebec, West, and Atlantic regions."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./index.css" />
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="suite-bar" aria-label="Dr.D Interactive Decision Suite">
+      <span class="suite-brand">DR.D INTERACTIVE SUITE</span>
+      <div class="suite-links">
+        <a class="suite-link" href="https://shemal2203.github.io/nucleus-governed-mcp/">01 · Governed MCP</a>
+        <a class="suite-link is-current" href="https://shemal2203.github.io/multisite-holtwinters-anomaly/" aria-current="page">02 · Holt-Winters</a>
+        <a class="suite-link" href="https://shemal2203.github.io/taguchi-doe-optimizer/">03 · Taguchi DOE</a>
+        <a class="suite-link" href="https://shemal2203.github.io/capital-attribution-lab/">04 · Capital Attribution</a>
+        <a class="suite-link" href="https://shemal2203.github.io/igaming-economy-simulator/">05 · iGaming Economy</a>
+      </div>
+    </nav>
+
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">DR.D INTELLIGENCE · MULTI-SITE FORECASTING ENGINE</p>
+        <h1>Multi-Site Holt-Winters &amp; Anomaly Command Center</h1>
+        <p class="subtitle">
+          Out-of-sample damped Holt-Winters across 30 locations &times; 156 weeks — separating persistent structural drops (Toronto Harbour 509.6) from transient single-week noise (Charlottetown Bay 36.8).
+        </p>
+      </div>
+      <nav class="header-links" aria-label="Primary links">
+        <a class="nav-link" href="https://github.com/Shemal2203/multisite-holtwinters-anomaly" target="_blank" rel="noopener">GitHub Source</a>
+        <a class="nav-link" href="https://dr-danalytics.com/intelligence" target="_blank" rel="noopener">Dr.D Intelligence</a>
+        <a class="nav-link nav-link--accent" href="https://dr-danalytics.com/demo" target="_blank" rel="noopener">Nucleus Demo</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="control-strip" aria-label="Forecast and Anomaly Controls">
+        <div class="profile-bar">
+          <div class="profile-tabs" role="tablist" aria-label="Regional Scope Filter">
+            <button type="button" class="profile-btn is-active" id="btn-region-ALL" data-region="ALL" role="tab" aria-selected="true">
+              All Regions <small>30</small>
+            </button>
+            <button type="button" class="profile-btn" id="btn-region-Ontario" data-region="Ontario" role="tab" aria-selected="false">
+              Ontario <small>8</small>
+            </button>
+            <button type="button" class="profile-btn" id="btn-region-Quebec" data-region="Quebec" role="tab" aria-selected="false">
+              Quebec <small>7</small>
+            </button>
+            <button type="button" class="profile-btn" id="btn-region-West" data-region="West" role="tab" aria-selected="false">
+              West <small>8</small>
+            </button>
+            <button type="button" class="profile-btn" id="btn-region-Atlantic" data-region="Atlantic" role="tab" aria-selected="false">
+              Atlantic <small>7</small>
+            </button>
+          </div>
+          <div class="action-group">
+            <select id="location-select" class="site-select" aria-label="Select Location"></select>
+            <button type="button" class="btn-secondary" id="reset-cv-btn">Reset Auto-CV Weights</button>
+            <button type="button" class="btn-secondary" id="export-csv-btn">Export 30-Site Alert CSV</button>
+          </div>
+        </div>
+
+        <div class="sliders-grid">
+          <div class="slider-control">
+            <div class="slider-head">
+              <label for="band-slider">Confidence Band Threshold</label>
+              <span class="slider-val" id="band-value">95% Band</span>
+            </div>
+            <input id="band-slider" type="range" min="1" max="4" step="1" value="3" />
+            <span class="slider-meta">Levels: 80%, 90%, 95% (default), 99%</span>
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-head">
+              <label for="streak-slider">Streak Persistence Weight</label>
+              <span class="slider-val" id="streak-value">0.65&times;</span>
+            </div>
+            <input id="streak-slider" type="range" min="0" max="1.2" step="0.05" value="0.65" />
+            <span class="slider-meta">0.00&times; = single-week Z; 0.65&times; = structural weight</span>
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-head">
+              <label for="phi-slider">Trend Damping (&phi;)</label>
+              <span class="slider-val" id="phi-value">Auto-CV (0.98)</span>
+            </div>
+            <input id="phi-slider" type="range" min="0.86" max="1.0" step="0.02" value="0.98" />
+            <span class="slider-meta" id="phi-meta">Using CV-selected site damping</span>
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-head">
+              <label for="alpha-slider">Level Smoothing (&alpha;)</label>
+              <span class="slider-val" id="alpha-value">Auto-CV (0.18)</span>
+            </div>
+            <input id="alpha-slider" type="range" min="0.10" max="0.55" step="0.05" value="0.18" />
+            <span class="slider-meta" id="alpha-meta">Using CV-selected site level weight</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="kpi-strip" aria-label="Network and Site KPIs">
+        <article class="kpi-card">
+          <div class="kpi-label">Network Holdout WAPE</div>
+          <div class="kpi-value kpi-value--emerald" id="kpi-wape">—</div>
+          <div class="kpi-sub" id="kpi-wape-sub">—</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Baseline Win Rate</div>
+          <div class="kpi-value kpi-value--teal" id="kpi-win-rate">—</div>
+          <div class="kpi-sub" id="kpi-win-rate-sub">—</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Flagged Sites in Scope</div>
+          <div class="kpi-value kpi-value--gold" id="kpi-flagged">—</div>
+          <div class="kpi-sub" id="kpi-flagged-sub">—</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Selected Site Severity</div>
+          <div class="kpi-value kpi-value--coral" id="kpi-severity">—</div>
+          <div class="kpi-sub" id="kpi-severity-sub">—</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">6-Wk Breached Variance</div>
+          <div class="kpi-value" id="kpi-variance">—</div>
+          <div class="kpi-sub" id="kpi-variance-sub">—</div>
+        </article>
+      </section>
+
+      <section class="charts-grid" aria-label="Site Forecast Fan and Anomaly Leaderboard">
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title" id="forecast-chart-title">Location Forecast, Confidence Fan &amp; Breach Monitor</h2>
+              <p class="panel-sub">Last 20 weeks fitted history + 6-week out-of-sample monitoring window</p>
+            </div>
+          </div>
+          <div class="readout-bar" id="forecast-readout">
+            <span>Hover weekly markers to inspect Actual vs. Forecast, Confidence Band, and Z-score</span>
+            <span>—</span>
+          </div>
+          <div class="svg-wrap" id="forecast-svg-wrap"></div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="swatch" style="background: #f4f7fb"></span>Observed Revenue</span>
+            <span class="legend-item"><span class="swatch" style="background: #22c1c3"></span>Holt-Winters Fit / Forecast</span>
+            <span class="legend-item"><span class="swatch" style="background: #7188a8"></span>Seasonal Naive</span>
+            <span class="legend-item"><span class="swatch" style="background: #f25f5c"></span>Downside Breach</span>
+            <span class="legend-item"><span class="swatch" style="background: #e5b45b"></span>Upside Breach</span>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Severity-Ranked Alert Leaderboard (Top 10)</h2>
+              <p class="panel-sub">Click any horizontal bar to load that location into the forecast inspector</p>
+            </div>
+          </div>
+          <div class="readout-bar" id="leaderboard-readout">
+            <span>Composite Severity = |Z| &times; Streak Multiplier &times; log1p(|Breached $ Variance|)</span>
+            <span>—</span>
+          </div>
+          <div class="svg-wrap" id="leaderboard-svg-wrap"></div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="swatch" style="background: #f25f5c"></span>Downside Anomaly</span>
+            <span class="legend-item"><span class="swatch" style="background: #22c1c3"></span>Upside Surge</span>
+            <span class="legend-item"><span class="swatch" style="background: #38d39f"></span>Within Band (0)</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="details-grid" aria-label="Regional Rollup, Alert Queue and Triage Diagnosis">
+        <article class="panel stacked-tables">
+          <div>
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Regional 6-Week Monitor Rollup</h2>
+                <p class="panel-sub">Aggregated Actual vs. Forecast across Network &rarr; Region &rarr; Location</p>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Region</th>
+                    <th class="num">Sites</th>
+                    <th class="num">Flagged</th>
+                    <th class="num">Monitor Actual</th>
+                    <th class="num">Monitor Forecast</th>
+                    <th class="num">Net Variance</th>
+                    <th class="num">Max Severity</th>
+                  </tr>
+                </thead>
+                <tbody id="region-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Location Anomaly Alert Queue</h2>
+                <p class="panel-sub">Click any site row to inspect its 26-week monitoring trace</p>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Location</th>
+                    <th>Region</th>
+                    <th>Direction</th>
+                    <th class="num">Breaches</th>
+                    <th class="num">Streak</th>
+                    <th class="num">Breached Var</th>
+                    <th class="num">Max |Z|</th>
+                    <th class="num">Severity</th>
+                  </tr>
+                </thead>
+                <tbody id="alerts-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel diagnosis-box">
+          <div>
+            <h2 class="panel-title">Executive Triage Diagnosis</h2>
+            <p class="panel-sub">Distinguishing structural slippage from transient single-week variance</p>
+          </div>
+          <h3 class="diagnosis-headline" id="triage-headline">—</h3>
+          <p class="diagnosis-text" id="triage-body">—</p>
+          <div class="diagnosis-facts" id="triage-facts"></div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>Zero-dependency Browser Engine · Computes damped Holt-Winters smoothing &amp; severity scores across 30 sites live</div>
+      <div class="footer-links">
+        <a href="https://github.com/Shemal2203/multisite-holtwinters-anomaly" target="_blank" rel="noopener">Repository &amp; Tests (16/16)</a>
+        <a href="https://dr-danalytics.com/platform" target="_blank" rel="noopener">Nucleus Platform</a>
+        <a href="https://dr-danalytics.com/intelligence" target="_blank" rel="noopener">Dr.D Intelligence</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

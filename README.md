@@ -1,16 +1,21 @@
 # Multi-Site Holt-Winters Forecasting & Anomaly Engine
 
 [![CI](https://github.com/Shemal2203/multisite-holtwinters-anomaly/actions/workflows/ci.yml/badge.svg)](https://github.com/Shemal2203/multisite-holtwinters-anomaly/actions/workflows/ci.yml)
+[![Live Web Lab](https://img.shields.io/badge/Live%20Web%20Lab-shemal2203.github.io-38D39F?style=flat-square)](https://shemal2203.github.io/multisite-holtwinters-anomaly/)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12%20Stdlib-306998?style=flat-square&logo=python&logoColor=white)
 ![Sites 30](https://img.shields.io/badge/Network-30%20Locations%20%C3%97%20156%20Weeks-176A73?style=flat-square)
 ![License MIT](https://img.shields.io/badge/License-MIT-E5B45B?style=flat-square)
+
+> **Live Interactive Browser Lab:** [**Launch Multi-Site Holt-Winters & Anomaly Command Center →**](https://shemal2203.github.io/multisite-holtwinters-anomaly/) *(30-site forecasting & severity simulator hosted on GitHub Pages)*
 
 > **Operational Principle:** *Leadership shouldn't discover that a location slipped a month after the fact — and operators shouldn't chase single-week low-dollar noise over persistent structural drops.*
 
 Pure-Python 3.12 **Additive & Multiplicative Damped Holt-Winters** engine with expanding-window cross-validation, monotonic 80% / 95% confidence bands, and composite **severity-ranked anomaly rollups** across **Network → Region → Location** levels.
 
 <p align="center">
-  <img src="./assets/forecast_anomaly_report.svg" alt="Multi-Site Holt-Winters Forecast and Anomaly Leaderboard" width="100%" />
+  <a href="https://shemal2203.github.io/multisite-holtwinters-anomaly/">
+    <img src="./assets/forecast_anomaly_report.svg" alt="Multi-Site Holt-Winters Forecast and Anomaly Leaderboard" width="100%" />
+  </a>
 </p>
 
 ## Pipeline Architecture

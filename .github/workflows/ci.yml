@@ -24,3 +24,7 @@ jobs:
         run: |
           python scripts/generate_assets.py
           python -c "import xml.etree.ElementTree as ET; ET.parse('assets/forecast_anomaly_report.svg')"
+      - name: Validate GitHub Pages web simulator
+        run: |
+          node --check docs/app.js
+          test -f docs/index.html && test -f docs/index.css && test -f docs/.nojekyll
