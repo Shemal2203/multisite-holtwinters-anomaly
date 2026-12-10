@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multisite-holtwinters-anomaly"
+version = "1.0.0"
+description = "Multi-site Holt-Winters triple exponential smoothing, expanding-window backtesting, confidence bands, and severity-ranked anomaly detection."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Shemal Dave, PhD, PMP", email = "shemal@dr-danalytics.com" }]
+dependencies = []
+
+[project.scripts]
+hw-anomaly = "hw_anomaly.detector:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
