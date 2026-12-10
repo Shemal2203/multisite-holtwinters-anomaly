@@ -72,6 +72,11 @@ a:hover {
   color: var(--text-muted);
 }
 
+.suite-brand:hover {
+  color: var(--gold);
+  text-decoration: none;
+}
+
 .suite-links {
   display: flex;
   flex-wrap: wrap;
